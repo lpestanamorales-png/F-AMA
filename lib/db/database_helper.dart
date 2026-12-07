@@ -68,5 +68,8 @@ class DatabaseHelper {
         await db.execute('CREATE INDEX idx_productos_nombre ON productos(nombre)');
       },
     );
-  }
+  }  // Método para insertar un producto nuevo
+  Future<int> insertarProducto(Map<String, dynamic> producto) async {
+    final db = await database;
+    return await db.insert('productos', producto);
 }
