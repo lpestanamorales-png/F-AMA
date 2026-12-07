@@ -21,6 +21,7 @@ class DatabaseHelper {
       path,
       version: 1,
       onCreate: (db, version) async {
+        // Tabla de productos
         await db.execute('''
           CREATE TABLE productos (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -36,6 +37,8 @@ class DatabaseHelper {
             creado_en TEXT DEFAULT (datetime('now'))
           )
         ''');
+
+        // Tabla de ventas
         await db.execute('''
           CREATE TABLE ventas (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -45,6 +48,8 @@ class DatabaseHelper {
             nota TEXT
           )
         ''');
+
+        // Tabla de detalles de venta
         await db.execute('''
           CREATE TABLE venta_items (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -55,6 +60,8 @@ class DatabaseHelper {
             subtotal REAL NOT NULL
           )
         ''');
+
+        // Tabla de movimientos
         await db.execute('''
           CREATE TABLE movimientos_stock (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -65,11 +72,15 @@ class DatabaseHelper {
             referencia_id INTEGER
           )
         ''');
+
         await db.execute('CREATE INDEX idx_productos_nombre ON productos(nombre)');
       },
     );
-  }  // Método para insertar un producto nuevo
+  }
+
+  // Método para insertar un producto nuevo
   Future<int> insertarProducto(Map<String, dynamic> producto) async {
     final db = await database;
     return await db.insert('productos', producto);
+  }
 }
