@@ -24,19 +24,16 @@ jobs:
           flutter-version: '3.24.0'
           channel: 'stable'
 
-      # 1. Limpieza profunda para eliminar configuraciones de Android defectuosas
       - name: Limpieza profunda
         run: flutter clean
 
-      # 2. Regenerar la carpeta "android" con la plantilla oficial más reciente
+      # Aquí está el truco: le decimos que use "ferreteria_app" en vez de "F-AMA"
       - name: Generar estructura de Android
-        run: flutter create . --platforms=android --org com.ferreteria.app --no-pub
+        run: flutter create . --project-name ferreteria_app --platforms=android --org com.ferreteria.app --no-pub
 
-      # 3. Instalar dependencias del proyecto
       - name: Instalar dependencias
         run: flutter pub get
 
-      # 4. Compilar el APK
       - name: Compilar APK
         run: flutter build apk --debug --split-per-abi
 
